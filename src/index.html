@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login-Authentication</title>
+</head>
+<body>
+    email <input type="text" name="email">
+    password <input type="password" name="password">
+    <button onclick="Login()">Login</button>
+    <button onclick="GetUser()">GetUser</button>
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.4.0/axios.min.js"></script>
+<script>
+ function Login() {
+    const email = document.getElementsByName("email")[0].value;
+    const password = document.getElementsByName("password")[0].value;
+
+    axios.post('http://localhost:8000/login', {
+        email: email,
+        password: password
+    }, {
+        withCredentials: true
+    })
+    .then(function (response) {
+        console.log(response.data);
+        // localStorage.setItem('token', response.data.thisistoken);
+        alert('Login Successful');
+        
+    })
+    .catch(function (error) {
+        console.error(error);
+        alert('Login Failed');
+    });
+ }
+
+ function GetUser() {
+    // const token = localStorage.getItem('token');
+    axios.get('http://localhost:8000/profile', { 
+        // headers: {
+        //     'Authorization': `Bearer ${token}`
+        // }
+        withCredentials: true
+    })   
+    .then(function (response) {
+        console.log(response.data);
+        alert('User Data Retrieved');
+    })
+    .catch(function (error) {
+        console.error(error);
+        alert('Failed to Retrieve User Data');
+    });
+ }
+</script>
+</html>
